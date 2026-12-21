@@ -1,23 +1,879 @@
+
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="4gwhawLYRVvx7eXaZ-FAymuvUw9jK_cRb-GuMqQ-IGg" />
+  <title>2027년 테슬라 모델Y 보험료 산정 구조·할인 특약·실전 시뮬레이션 총정리</title>
+  <meta name="description" content="2027년형 테슬라 모델Y 보험료가 비싼 이유(차량모델등급 8등급·보조금 전 차량가액), 할인 특약 범위, 99대1 공동명의 주의점, 자기부담금(20만원~50만원)과 물적사고 할증기준(200만원) 실전 시뮬레이션을 공식 제도 기준으로 정리했습니다." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="2027년 테슬라 모델Y 보험료 산정 구조·할인 특약·실전 시뮬레이션 총정리" />
+  <meta property="og:description" content="테슬라 모델Y 트림별 차량가액 기준, 차량모델등급 8등급 요율 영향, 가입경력 인정제도, 대물 2억 vs 10억 및 자기부담금 손익분기점 시뮬레이션." />
+  <meta property="article:published_time" content="2026-12-21" />
+  <meta property="article:modified_time" content="2026-12-21" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --warn-soft: #fff7ed;
+      --warn-border: #fdba74;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      line-height: 1.7;
+      font-size: 16px;
+      word-break: keep-all;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+    header.page-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    .meta-bar {
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.35;
+      margin: 0 0 16px;
+      color: #020617;
+    }
+    .bluf-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 12px;
+    }
+    .bluf-box strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .bluf-box p {
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    nav.toc h2 {
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 18px;
+    }
+    nav.toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav.toc a:hover {
+      text-decoration: underline;
+    }
+    main article section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      font-size: 1.35rem;
+      line-height: 1.4;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border);
+      color: #020617;
+    }
+    h3 {
+      font-size: 1.1rem;
+      line-height: 1.45;
+      margin: 24px 0 10px;
+      color: #1e293b;
+    }
+    p { margin: 0 0 12px; }
+    ul, ol {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+    li { margin-bottom: 6px; }
+    .lead-answer {
+      font-weight: 500;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    .note-box {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.93rem;
+      margin: 14px 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 14px 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.93rem;
+      background: var(--surface);
+    }
+    th, td {
+      padding: 11px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    dl.spec-list {
+      margin: 14px 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    dl.spec-list dt {
+      background: #f1f5f9;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+    }
+    dl.spec-list dt:first-child { border-top: none; }
+    dl.spec-list dd {
+      margin: 0;
+      padding: 10px 14px 12px;
+      background: var(--surface);
+    }
+    .sim-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 16px;
+      background: #fcfdff;
+    }
+    .sim-card h3 {
+      margin-top: 0;
+      color: var(--accent);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .faq-item h3 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+    footer.page-footer {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer.page-footer p { margin-bottom: 8px; }
+    footer.page-footer p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      h1 { font-size: 1.4rem; }
+      header.page-header, main article section, footer.page-footer {
+        padding: 18px 16px;
+      }
+      body { font-size: 15px; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "#webpage",
+        "name": "2027년 테슬라 모델Y 보험료 산정 구조·할인 특약·실전 시뮬레이션 총정리",
+        "description": "2027년형 테슬라 모델Y 트림별 차량가액 기준, 차량모델등급 8등급 요율 영향, 가입경력 인정제도, 대물배상 한도 및 자기부담금 손익분기점 시뮬레이션 가이드.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21"
+      },
+      {
+        "@type": "Article",
+        "@id": "#article",
+        "isPartOf": { "@id": "#webpage" },
+        "mainEntityOfPage": { "@id": "#webpage" },
+        "headline": "2027년 테슬라 모델Y 보험료 산정 구조·할인 특약·실전 시뮬레이션 총정리",
+        "description": "2027년 자동차보험 표준약관과 보험개발원 차량모델등급 제도를 바탕으로 테슬라 모델Y 보험료 구조, 특약 할인율, 공동명의 및 자기부담금 실무 분기점을 정리했습니다.",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "author": {
+          "@type": "Organization",
+          "name": "자동차보험 약관·제도 리서치"
+        },
+        "about": [
+          { "@type": "Thing", "name": "테슬라 모델Y" },
+          { "@type": "Thing", "name": "자동차보험" },
+          { "@type": "Thing", "name": "차량모델등급" },
+          { "@type": "Thing", "name": "자동차보험 가입경력 인정제도" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "#faq",
+        "isPartOf": { "@id": "#webpage" },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "테슬라 모델Y는 내연기관차나 국산 전기차보다 보험료가 왜 더 비싼가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "테슬라 모델Y는 보험개발원 차량모델등급이 8등급(2026년 4분기 조회 기준)으로, 16등급 수준인 국산 동급 전기차보다 자기차량손해 참조요율이 높기 때문입니다. 테슬라 전기차의 건당 평균 수리비(약 301만 원)와 앞범퍼 등 주요 부품 단가가 국산 전기차 대비 높게 형성되어 차종 손해율이 반영됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "전기차 보조금을 받아 실구매가가 낮아지면 모델Y 자차 보험료도 내려가나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "내려가지 않습니다. 자기차량손해 담보의 보상 한도이자 보험료 산정 기준이 되는 차량가액은 국고·지자체 보조금 차감 전 출고가 및 보험개발원 차량기준가액을 따르는 것이 원칙입니다. 따라서 보조금을 제외한 실구매가가 4천만 원대이더라도 출고가 기준으로 자차 보험료가 책정됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "첫차로 모델Y를 살 때 부모님 차 운전경력을 인정받으려면 어떻게 해야 하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "부모님 명의 자동차보험의 운전자 범위와 연령한정에 본인이 포함되어 있으면서, 해당 보험에 '가입경력인정자(종피보험자)'로 등록되어 있어야 최대 3년까지 가입경력을 인정받습니다. 등록된 기간 동안 보험 전체 피보험자가 무사고였다면 무사고 경력까지 함께 인정받아 첫 보험료를 크게 낮출 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "부모님과 99대 1 공동명의로 모델Y를 출고하면 무조건 보험료가 싸지나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "등록원부상 지분 비율(99대 1) 자체가 아니라 보험증권상 '기명피보험자'를 누구로 지정하느냐에 따라 보험료가 달라집니다. 경력이 긴 부모님을 기명피보험자로 두고 자녀를 종피보험자로 등록하면 초기 보험료를 낮출 수 있으나, 사고 시 부모님 할인·할증등급이 함께 하락하며 가입경력인정자 등록을 누락하면 향후 단독명의 가입 시 경력을 인정받지 못합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "테슬라 순정 센트리 모드와 대시캠만으로 블랙박스 할인 특약을 받을 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "보험사마다 인정 기준이 다릅니다. 일부 손해보험사는 테슬라 순정 대시캠(빌트인 카메라 기록 장치)을 블랙박스 특약 대상으로 인정하지만, 다수 보험사는 별도 장착된 사제 블랙박스 본체와 전·후방 촬영 사진을 요구하므로 가입 전 해당 보험사 약관상 순정 장치 인정 여부를 확인해야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "모델Y 접촉사고 수리비가 80만 원 나왔을 때 자차 보험처리와 자비 수리 중 무엇이 유리한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "자기부담금 20%(최저 20만 원~최고 50만 원)와 물적사고 할증기준금액 200만 원 조건이라면, 수리비 80만 원 중 20만 원(최저 한도)은 본인이 내고 보험사는 60만 원을 지급합니다. 단건 200만 원 이하라 등급 하락은 면하더라도 직전 3년 무사고 할인(통상 10~16%대) 상실과 3년간 등급 상승 유예가 발생하므로, 향후 3년 누적 보험료 인상분이 60만 원을 넘는지 비교해 결정해야 합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "가족이나 지인이 내 모델Y를 당일 급하게 운전해야 할 때 운전자 범위 변경은 바로 적용되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "일반적인 운전자 범위 확대나 단기운전자확대특약은 신청 및 결제 완료일 다음 날 00시(당일 24시)부터 효력이 시작되므로 당일 운전에는 보상 공백이 생깁니다. 당일 즉시 운전이 필요하다면 보험사의 실시간 임시운전자특약 지원 여부를 확인하거나, 운전할 본인이 직접 원데이자동차보험에 가입해야 즉시 보장이 개시됩니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="meta-bar">
+        <span>최종 확인·작성일: <time datetime="2026-12-21" data-auto-date="latest">2026년 12월 21일</time></span>
+        <span>적용 기준: 2027년형 모델 Y · 2027년 자동차보험 표준약관 및 참조요율 체계</span>
+      </div>
+      <h1>2027년 테슬라 모델 Y 보험료 산정 구조·할인 특약·실무 분기점 총정리</h1>
+      <div class="bluf-box" role="region" aria-label="핵심 요약">
+        <strong>핵심 결론 (Executive Summary)</strong>
+        <p>테슬라 모델 Y의 자동차보험료는 보조금 차감 전 출고가(2027년형 기준 4,999만~7,299만 원)와 보험개발원 차량모델등급(2026년 4분기 조회 기준 8등급, 높은 부품·수리비 반영)으로 인해 동급 내연기관·국산 전기차보다 높게 형성됩니다. 다만 가입경력 인정제도(최대 3년) 등록, 1인·연령 한정, 마일리지·안전운전(UBI)·첨단안전장치 특약 조합, 그리고 자차 자기부담금(20%, 20만~50만 원)과 물적할증(200만 원) 손익 계산을 통해 실질 유지비 편차를 크게 줄일 수 있습니다.</p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="문서 목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#pricing-structure">1. 모델 Y 보험료 구조와 2027년형 트림·차량등급</a></li>
+        <li><a href="#driver-rating">2. 연령·운전경력·할인할증등급 산정 원리</a></li>
+        <li><a href="#discount-riders">3. 주요 할인 특약 및 전기차·표준약관 개편</a></li>
+        <li><a href="#practical-breakpoints">4. 실무 분쟁 및 초세분화 분기점 4가지</a></li>
+        <li><a href="#simulations">5. 조건 변경 전/후 실전 시뮬레이션 3건</a></li>
+        <li><a href="#faq">6. 자주 묻는 질문 (FAQ)</a></li>
+        <li><a href="#official-sources">7. 공식 법령 및 공적 출처</a></li>
+      </ol>
     </nav>
+
     <main>
-      <h1>Home page</h1>
+      <article>
+        <section id="pricing-structure">
+          <h2>1. 테슬라 모델 Y 보험료 구조와 2027년형 트림·차량모델등급</h2>
+          <p class="lead-answer">테슬라 모델 Y 보험료가 상대적으로 높은 핵심 원인은 국고·지자체 보조금이 반영되지 않은 출고가 기준 차량가액과, 사고 시 평균 수리비(약 301만 원)가 반영된 보험개발원 차량모델등급(8등급) 때문입니다.</p>
+
+          <h3>1-1. 2027년형 테슬라 모델 Y 트림별 출고가와 자차 차량가액 기준</h3>
+          <p>2027년형 테슬라 모델 Y는 후륜구동 기본형과 사륜구동 롱레인지·장축형 트림으로 판매되며, 자기차량손해(자차) 담보 보험료는 실구매가가 아닌 출고가(차량기준가액)를 기준으로 산정됩니다. 전기차 구매 시 국고보조금과 지자체 보조금, 전환지원금 등을 적용받아 실제 결제 금액이 낮아지더라도 보험개발원이 고시하는 차량기준가액은 보조금 차감 전 신차 가격을 반영하기 때문입니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">2027년형 모델 Y 트림</th>
+                  <th scope="col">구동 방식</th>
+                  <th scope="col">국내 출고가 (보조금 전)</th>
+                  <th scope="col">자차 차량가액 및 등급 확인 기준</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Premium RWD</td>
+                  <td>후륜구동 (RWD)</td>
+                  <td>49,990,000원</td>
+                  <td>보조금 차감 전 출고가 기반 차량기준가액 적용 / 모델등급 확인 필요</td>
+                </tr>
+                <tr>
+                  <td>Premium Long Range AWD</td>
+                  <td>사륜구동 (AWD)</td>
+                  <td>66,990,000원</td>
+                  <td>RWD 대비 차량가액 약 1,700만 원 상승에 따라 자차 기본보험료 증가</td>
+                </tr>
+                <tr>
+                  <td>Model Y L Premium AWD</td>
+                  <td>사륜구동 (AWD)</td>
+                  <td>72,990,000원</td>
+                  <td>신규·파생 트림은 분기별 등급 반영 전후 <strong>[직접 확인 필요: 보험개발원 차량모델등급 조회]</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>트림 간 보험료 격차는 대인·대물배상 등 배상책임 담보가 아니라 차량가액에 비례하는 자기차량손해 담보에서 주로 발생합니다. 특히 출고가 4,999만 원의 Premium RWD와 7,299만 원의 Model Y L Premium AWD는 차량가액 차이가 2,300만 원에 달하므로 동일한 운전자 조건이라도 자차 담보 보험료가 다르게 산출됩니다.</p>
+
+          <h3>1-2. 보험개발원 차량모델등급(8등급)과 전기차 손해율 반영 원리</h3>
+          <p>보험개발원의 차량모델별 요율차등화 제도는 차량별 사고 시 손상성·수리성·부품가격·실제 손해율을 분석해 1등급부터 26등급까지 부여하며, 숫자가 낮을수록 자차 보험료 참조요율이 높게 적용됩니다. 2026년 4분기(10~11월 조회 기준) 테슬라 모델 Y는 <strong>8등급</strong>으로 분류되어, 16등급 수준인 동급 국산 전기 SUV 대비 자차 참조요율 부담이 큽니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">비교 항목</th>
+                  <th scope="col">테슬라 모델 Y (8등급 기준)</th>
+                  <th scope="col">국산 전기 SUV 예시 (16등급)</th>
+                  <th scope="col">고등급 전기 SUV 예시 (22등급)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>차량모델등급 (1~26등급)</td>
+                  <td>8등급 (2026년 4분기 조회 기준)</td>
+                  <td>16등급 (기준 등급)</td>
+                  <td>22등급 (우량 등급)</td>
+                </tr>
+                <tr>
+                  <td>보험개발원 참조순보험요율</td>
+                  <td>140% (기준 대비 +40%p)</td>
+                  <td>100% (기준)</td>
+                  <td>70% (기준 대비 -30%p)</td>
+                </tr>
+                <tr>
+                  <td>수리비·손해율 배경 (통계)</td>
+                  <td>2026년 1~8월 대물 수리 완료 기준 테슬라 건당 평균 수리비 약 301만 원</td>
+                  <td>현대 약 151만 원 · 기아 약 144만 원 (동일 기간 대물 수리 평균)</td>
+                  <td>저속 충돌 손상성·부품 수리성 평가 우수</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note-box">
+            <strong>유의 사항:</strong> 보험개발원 차량모델등급은 매년 1월·4월·7월·10월 분기별로 재조정되며, 위 표의 140%·100%·70%는 보험개발원 참조요율 기준입니다. 실제 손해보험사별 자차 적용 요율은 보험사가 자율 반영하므로, 2027년 신규·갱신 가입 직전에는 <strong>[직접 확인 필요: 보험개발원 자동차기술연구소 차량모델등급 및 차량기준가액 조회]</strong>를 확인해야 합니다.
+          </div>
+        </section>
+
+        <section id="driver-rating">
+          <h2>2. 연령·운전경력·할인할증등급에 따른 보험료 산정 원리</h2>
+          <p class="lead-answer">테슬라 모델 Y의 최종 보험료는 차량 자체의 모델등급 위에 운전자의 사고이력(할인·할증등급 1~29등급), 본인 명의 보험가입경력(최대 3년 차등), 그리고 운전자 연령·범위 조건이 곱해져 결정됩니다.</p>
+
+          <h3>2-1. 우량할인·불량할증등급(1~29등급)과 경력단절자 재가입 기준</h3>
+          <p>자동차보험 할인·할증등급은 총 29등급(최초 가입 시 11Z등급 시작)으로 운영되며, 무사고 시 매년 1등급씩 상승해 보험료가 내려가고 사고 발생 시 사고내용 점수(0.5~4점)에 따라 1점당 1등급 하락(1등급당 약 7.1% 인상, 금융위원회 기준)합니다.</p>
+          <dl class="spec-list">
+            <dt>최초 가입 등급 및 무사고 할인 구조</dt>
+            <dd>최초 가입자는 11Z등급에서 시작하며, 1년간 무사고 운전 시 갱신 때 12Z등급으로 상승합니다. 반면 사고 처리를 하면 1점당 1등급이 하락할 뿐 아니라 사고 발생 후 3년간 무사고를 유지해야만 그다음 해부터 등급 상승(할인)이 재개됩니다.</dd>
+            <dt>3년 초과 경력단절자 재가입 개선 기준 (현행 적용)</dt>
+            <dd>과거에는 본인 명의 보험 종료 후 3년을 초과해 미가입(경력단절)하면 일괄 11등급으로 초기화되었으나, 제도 개선에 따라 기존 15~29등급 장기 무사고 우량가입자는 재가입 시 기존 등급에서 3등급만 차감(최저 11등급 한도)해 과거 무사고 경력을 보호받습니다. 반대로 1~8등급 다사고자는 재가입 시 8등급이 적용됩니다.</dd>
+          </dl>
+
+          <h3>2-2. 보험가입경력요율과 종피보험자·대체 운전경력 인정 기준</h3>
+          <p>운전경력이 짧은 초기 가입자는 사고 위험도를 반영해 높은 가입경력요율이 적용되지만, 과거 운전경력을 1년 단위로 합산해 최대 3년까지 인정받으면 별도 기간 경과 없이도 즉시 할인된 요율을 적용받을 수 있습니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">인정 보험가입경력 구간</th>
+                  <th scope="col">참조순보험요율 (2026.11 금감원 보도자료)</th>
+                  <th scope="col">1년 미만 대비 요율 절감 폭</th>
+                  <th scope="col">인정 가능한 대체 운전경력 유형</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1년 미만 (신규)</td>
+                  <td>100.0%</td>
+                  <td>기준 (0.0%p)</td>
+                  <td rowspan="4">
+                    1) 가족 보험 <strong>가입경력인정자(종피보험자)</strong> 등록 기간 (계약당 최대 2인, 부부·지정1인은 1인)<br />
+                    2) 군 운전병 복무 기간 (교육기간 제외 실제 운전기간)<br />
+                    3) 관공서·법인체 순수 운전직 근무 기간<br />
+                    4) 해외 본인 명의(피보험자) 자동차보험 가입 기간<br />
+                    5) <strong>장기렌터카 임차인 본인</strong> 운전 기간 (일·시간제 제외)<br />
+                    6) 택시·버스·화물차 공제조합 가입 기간
+                  </td>
+                </tr>
+                <tr>
+                  <td>1년 이상 ~ 2년 미만</td>
+                  <td>79.7%</td>
+                  <td>-20.3%p</td>
+                </tr>
+                <tr>
+                  <td>2년 이상 ~ 3년 미만</td>
+                  <td>72.7%</td>
+                  <td>-27.3%p</td>
+                </tr>
+                <tr>
+                  <td>3년 이상</td>
+                  <td>71.1%</td>
+                  <td>-28.9%p</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>특히 부모님 차량에 종피보험자로 등록된 기간 동안 해당 보험에 등록된 전체 피보험자가 직전 3년 내 사고 이력이 없었다면, 가입경력(최대 3년)뿐만 아니라 <strong>무사고 경력까지 함께 인정</strong>되어 최초 가입 등급보다 유리한 할인·할증등급을 적용받을 수 있습니다.</p>
+        </section>
+
+        <section id="discount-riders">
+          <h2>3. 테슬라 모델 Y 맞춤형 주요 할인 특약 및 전기차·표준약관 개편</h2>
+          <p class="lead-answer">할인 특약은 마일리지 특약을 제외하면 대부분 가입자가 직접 선택하거나 증빙을 연동해야 적용되며, 1인·연령 한정과 주행거리·안전운전(UBI)·첨단안전장치·자녀 특약을 조합해야 모델 Y의 높은 자차 요율 부담을 상쇄할 수 있습니다.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">할인 특약명</th>
+                  <th scope="col">적용 요건 및 증빙 방법</th>
+                  <th scope="col">통상 할인율 범위 (공시 기준)</th>
+                  <th scope="col">테슬라 모델 Y 실무 체크포인트</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>운전자 범위 · 연령 한정</td>
+                  <td>기명피보험자 1인 또는 부부 한정 + 최저 운전자 만 나이 지정</td>
+                  <td>1인 한정 약 19.4% · 연령 한정 약 33.3% (금감원 예시 동시 46.2% 절감)</td>
+                  <td>한정 범위 외 운전자 사고 시 면책(의무보험 제외)되므로 실제 운전자 전원 포함 필수</td>
+                </tr>
+                <tr>
+                  <td>마일리지 (주행거리) 특약</td>
+                  <td>연간 주행거리 구간 충족 시 후정산 환급 또는 선할인</td>
+                  <td>연 1,000km 이하 최대 45.9% · 연 5,000km 이하 약 23~28%대</td>
+                  <td>2022년 4월 이후 자동 가입되나 만기 시 계기판 사진 또는 커넥티드 데이터 제출 필수</td>
+                </tr>
+                <tr>
+                  <td>안전운전 점수 (UBI) 특약</td>
+                  <td>티맵(TMAP)·네이버지도 등 기준 주행거리 달성 및 점수(보통 70~80점 이상) 충족</td>
+                  <td>약 0.3% ~ 29.5% (보험사·연령·운전자 범위별 차등)</td>
+                  <td>테슬라는 국산차 제조사 커넥티드 특약과 별개인 경우가 많아 스마트폰 내비(TMAP·네이버지도) 연동형 확인</td>
+                </tr>
+                <tr>
+                  <td>첨단안전장치 할인 특약</td>
+                  <td>긴급제동장치(AEB), 전방충돌경고, 차선이탈방지(LKA) 장착 확인</td>
+                  <td>약 0.1% ~ 24.1% (평균 구간 최대 13% 내외~24.1%)</td>
+                  <td>모델 Y는 기본 오토파일럿 사양이 기본 탑재되나 보험사별 순정 인정 항목(AEB 단독 vs 복합) 확인 필요</td>
+                </tr>
+                <tr>
+                  <td>블랙박스 할인 특약</td>
+                  <td>차량 내 영상기록장치 장착 사진 등 증빙 제출</td>
+                  <td>약 1.0% ~ 7.0% (주요 손보사 약 2.0~6.5%)</td>
+                  <td>테슬라 순정 센트리 모드·대시캠(TeslaCam)은 보험사별로 인정 여부가 갈리므로 사제 장착 필요 여부 사전 확인</td>
+                </tr>
+                <tr>
+                  <td>자녀 (태아·다자녀) 할인</td>
+                  <td>태아 또는 만 6~15세 이하 자녀가 있는 기명피보험자 (가족관계증명서 등)</td>
+                  <td>약 0.6% ~ 24.4% (1인·부부 한정 및 다자녀 여부별 상이)</td>
+                  <td>일부 보험사는 1인 한정 또는 부부 한정 가입 시에만 자녀 할인 적용</td>
+                </tr>
+                <tr>
+                  <td>다이렉트 (인터넷) 가입</td>
+                  <td>모집인 없이 온라인·모바일 다이렉트 채널 직접 체결</td>
+                  <td>오프라인 대비 평균 약 15% ~ 18.3% 저렴</td>
+                  <td>특약 할인율은 동일하나 사업비 절감 구조로 기본 보험료 자체가 낮아짐</td>
+                </tr>
+                <tr>
+                  <td>대중교통 · 걸음수 · 5부제 등</td>
+                  <td>직전 3개월 대중교통 50회 이상, 걸음수 조건, 차량 5부제 참여 등</td>
+                  <td>대중교통 약 7.6% · 걸음수 약 2~4% · 5부제 약 2% 수준</td>
+                  <td>특약별 중복 가입 가능 여부가 보험사마다 다르므로 <strong>[직접 확인 필요: 손해보험사별 특약 중복 조건]</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>3-1. 전기차 전용 특약 및 2026~2027년 자동차보험 표준약관 주요 개편</h3>
+          <p>테슬라 모델 Y는 고전압 구동 배터리 파손 시 수리비 비중이 크고 전용 서비스센터 거점이 한정되어 있어, 일반 할인 특약 외에 전기차 전용 보장 특약과 2026~2027년 개편된 표준약관 내용을 함께 점검해야 합니다.</p>
+          <ul>
+            <li><strong>배터리 신가보상 특약:</strong> 자차 사고(단독사고 특약 포함)로 구동용 배터리를 새 제품으로 교체할 때 사용 연한에 따른 감가상각 차감 없이 신품 가격을 보상합니다(통상 신차 출고 3년 이내 차량 가입 가능).</li>
+            <li><strong>전기차 긴급견인거리 확대 특약:</strong> 기본 무료 견인 거리는 10km이며 초과 시 1km당 약 2,000~2,200원의 추가 요금이 발생합니다. 원거리 테슬라 서비스센터·인증 바디샵 입고를 대비해 최대 60~100km(보험사별 상이) 확대 특약 가입이 실무적으로 유리합니다.</li>
+            <li><strong>충전 중 감전·화재·폭발 보장:</strong> 규격 충전설비로 충전 중 발생한 상해와 차량 손해를 자기신체사고·자동차상해·자기차량손해 담보로 보장하는 전기차 전용 조항 여부를 확인해야 합니다.</li>
+            <li><strong>2026년 9월 10일 시행 경상환자 치료비 보상 절차 개편:</strong> 상해등급 12~14급 경상환자가 8주를 초과해 치료받을 경우 공공 전문 의료 검토 절차를 거치도록 표준약관이 개정되어, 불필요한 과잉 장기치료와 향후치료비 누수를 억제하고 전 국민 보험료 인상 압력을 완화하는 방향으로 적용되고 있습니다.</li>
+            <li><strong>2027년 순차 시행 표준약관 개선 예고 항목:</strong> 금융감독원 발표(2026년 12월)에 따라 교통사고로 파손된 스마트워치 등 소지품 보상 기준 명시, 대물배상 견인비 목적지 기준(가까운 정비공장) 명문화, 보험기간 종료 후 합의 시에도 교통사고처리지원금 지급 허용, 가입자 맞춤형 약관 선택권 부여가 순차 반영됩니다.</li>
+          </ul>
+        </section>
+
+        <section id="practical-breakpoints">
+          <h2>4. 실무에서 가장 많이 틀리는 초세분화 분기점 4가지</h2>
+          <p class="lead-answer">실제 계약 단계에서는 공동명의 지분율, 자차 자기부담금과 물적사고 할증기준 합산 판정, 중도 변경 효력 개시 시각(다음 날 00시), 그리고 전기차 대차료 산정 기준에서 예상치 못한 분쟁이나 손실이 발생합니다.</p>
+
+          <h3>4-1. 공동명의(99대 1) 시 지분 비율보다 기명피보험자와 경력등록이 중요한 이유</h3>
+          <p>부모님과 자녀가 99대 1로 차량을 공동 소유하더라도 보험료를 결정하는 기준은 등록원부상 지분율이 아니라 보험증권에 기재된 '기명피보험자'의 연령·경력·사고등급입니다. 지분을 1%만 두는 이유는 향후 단독명의로 이전할 때 취·등록세 및 지분 양도 절차를 단순화하기 위한 실무 관행일 뿐이며, 부모님을 기명피보험자로 두고 자녀가 종피보험자(가입경력인정자)로 등록되지 않은 채 운전하면 경력이 전혀 쌓이지 않고 사고 시 부모님 계정의 할인·할증등급만 하락하게 됩니다.</p>
+
+          <h3>4-2. 자차 자기부담금(20%, 20만~50만 원)과 물적할증(200만 원) 손익분기점</h3>
+          <p>자기차량손해 자기부담금은 수리비의 20%를 정률로 산정하되 최소 한도(물적사고 할증기준금액의 10% = 200만 원 기준 20만 원)와 최대 한도(20% 선택 시 통상 50만 원)로 상하한이 제한됩니다. 특히 물적사고 할증기준금액 200만 원 초과 여부는 <strong>대물배상 지급액과 자차 지급액(총 수리비에서 자기부담금 차감액)을 합산</strong>해 판정하므로 주의해야 합니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">자차 단독 수리비 예시</th>
+                  <th scope="col">20% 산출액</th>
+                  <th scope="col">실제 자기부담금 (20만~50만 한도)</th>
+                  <th scope="col">보험사 지급 보험금</th>
+                  <th scope="col">물적할증 200만 원 판정 및 3년 영향</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>50만 원 (경미 긁힘)</td>
+                  <td>10만 원</td>
+                  <td><strong>20만 원</strong> (최저 한도 적용)</td>
+                  <td>30만 원</td>
+                  <td>0.5점 (등급 유지)이나 직전 3년 무사고 할인 상실·할인 유예 고려 시 자비 수리 유리 가능</td>
+                </tr>
+                <tr>
+                  <td>80만 원 (센서·경미 도장)</td>
+                  <td>16만 원</td>
+                  <td><strong>20만 원</strong> (최저 한도 적용)</td>
+                  <td>60만 원</td>
+                  <td>0.5점 (등급 유지)이나 3년간 무사고 할인 미적용 누적액과 60만 원 직접 비교 필요</td>
+                </tr>
+                <tr>
+                  <td>200만 원 (범퍼 교체 등)</td>
+                  <td>40만 원</td>
+                  <td><strong>40만 원</strong> (20% 정률 구간)</td>
+                  <td>160만 원</td>
+                  <td>보험금 160만 원 ≤ 200만 원(0.5점)으로 등급 유지 (단, 직전 3년 내 타 물적사고 합산 시 1점 할증)</td>
+                </tr>
+                <tr>
+                  <td>350만 원 (테슬라 평균대)</td>
+                  <td>70만 원</td>
+                  <td><strong>50만 원</strong> (최고 한도 적용)</td>
+                  <td>300만 원</td>
+                  <td>보험금 300만 원 &gt; 200만 원(1.0점)으로 갱신 시 1등급 하락(약 7.1% 인상) + 3년 할인 유예</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>기준금액 이하(0.5점) 사고가 1건이면 할인·할증등급 자체는 유지되지만, '직전 3년 무사고 할인(통상 10.8~16.1% 수준)' 혜택이 사라지고 향후 3년간 무사고에 따른 등급 상승이 유예되므로 단건 소액 수리는 반드시 3년 누적 보험료 차이까지 계산해야 합니다.</p>
+
+          <h3>4-3. 운전자 범위 변경 및 단기운전자확대특약의 중도 변경 효력 개시 시점</h3>
+          <p>자동차보험 계약 기간 중 운전자를 추가하거나 범위를 넓히는 계약 변경은 결제 완료 즉시 보장되지 않고 원칙적으로 <strong>변경일 다음 날 00시(당일 24시)</strong>부터 효력이 발생합니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">가입 · 변경 유형</th>
+                  <th scope="col">신청 주체</th>
+                  <th scope="col">원칙적 효력 발생 시점</th>
+                  <th scope="col">당일 긴급 운전 대응 방안</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>신차 최초 가입 · 의무보험 신규</td>
+                  <td>차주 (기명피보험자)</td>
+                  <td>초회 보험료 납입(영수) 즉시</td>
+                  <td>출고일 인도 전 가입 완료 시 즉시 보장</td>
+                </tr>
+                <tr>
+                  <td>상시 운전자 범위 · 연령 변경</td>
+                  <td>보험계약자</td>
+                  <td>변경 신청·결제일 익일 00시 (당일 24시)</td>
+                  <td>전날 변경 완료 필수 (당일 변경 시 공백 발생)</td>
+                </tr>
+                <tr>
+                  <td>단기운전자확대특약 (임시특약)</td>
+                  <td>차주 · 보험계약자</td>
+                  <td>가입일 다음 날 00시부터 (일부 실시간 특약 제외)</td>
+                  <td>실시간 임시운전자특약 제공 보험사 여부 확인 또는 원데이보험 활용</td>
+                </tr>
+                <tr>
+                  <td>원데이자동차보험</td>
+                  <td>실제 운전할 타인 본인</td>
+                  <td>가입·결제 즉시 (또는 지정 개시 시각)</td>
+                  <td>지인·가족이 당일 내 모델 Y를 운전해야 할 때 가장 안전한 대안</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>4-4. 테슬라 모델 Y 사고 시 대차료(렌트비) 지급 기준과 대법원 판례 유의점</h3>
+          <p>자동차보험 표준약관상 대물배상 대차료는 피해 차량과 '동급(배기량·연식 유사)의 대여자동차 중 최저요금'을 기준으로 산정되며, 배기량이 없는 순수 전기차는 모터 출력과 차량 규모 기준(예: 220kW 이상 중대형 기준 또는 390kW 이상 초대형 3,500cc 수준 기준)을 준용해 내연기관 동급 차량의 최저 대여요금을 한도로 지급합니다. 대차를 하지 않으면 대차료 기준액의 일정 비율(통상 30~35% 수준, 약관·개정 시점별 확인)을 교통비로 지급받으며, 2026년 8월 대법원 판결(2024다205361 등)은 약관 기준이 법원의 손해액 산정을 기속하지는 않으나 피해자 측이 대차의 필요성과 비용 상당성을 증명해야 한다고 판시했습니다.</p>
+        </section>
+
+        <section id="simulations">
+          <h2>5. 조건 변경 전/후 초세분화 실전 시뮬레이션 3건</h2>
+          <p class="lead-answer">실제 보험료 원 단위 금액은 개인의 사고이력과 분기별 모델등급 및 보험사 요율에 따라 다르므로, 아래 시뮬레이션은 확인된 공식 참조요율·특약 공시 할인율·표준약관 산식을 반영한 <strong>기준 보험료 지수(Index=100.0) 및 법정 한도 모델</strong>로 비교했습니다.</p>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 1. 첫차 기준 — 부모님 차량 가입경력 인정 및 1인·연령한정 적용 전/후 비교</h3>
+            <p><strong>① 전제 조건:</strong> 만 28세 직장인 / 생애 첫 본인 명의 차량으로 2027년형 테슬라 모델 Y Premium RWD(출고가 4,999만 원) 출고 / 과거 3년간 부모님 명의 차량(무사고 유지)을 함께 운전했으나 경력등록 여부에 따른 차이 비교.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">비교 항목</th>
+                    <th scope="col">변경 전 (경력 미인정 · 가족 범위 기준)</th>
+                    <th scope="col">변경 후 (3년 경력·무사고 인정 + 1인·만 26세 이상 한정)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>보험가입경력 적용 요율 (참조기준)</td>
+                    <td>1년 미만: <strong>100.0%</strong></td>
+                    <td>3년 이상 인정: <strong>71.1%</strong> (-28.9%p 절감)</td>
+                  </tr>
+                  <tr>
+                    <td>할인·할증등급 시작 기준</td>
+                    <td>최초 가입 기본등급 <strong>11Z등급</strong></td>
+                    <td>부모님 보험 전체 무사고 시 <strong>무사고 경력 추가 인정</strong> (등급 상향)</td>
+                  </tr>
+                  <tr>
+                    <td>운전자 범위 · 연령 한정 특약</td>
+                    <td>가족 전체 · 만 21세 이상 등 넓은 범위 가정</td>
+                    <td><strong>기명피보험자 1인 한정 + 만 26세 이상</strong> (금감원 예시 기준 약 46.2% 절감 효과 구간)</td>
+                  </tr>
+                  <tr>
+                    <td>예상 보험료 상대 지수 (변경 전=100.0)</td>
+                    <td><strong>100.0</strong> (초기 할증 집중 구간)</td>
+                    <td><strong>약 38~54 수준</strong> (경력요율 0.711 × 범위·연령 절감 및 무사고 등급 반영; <strong>[직접 확인 필요: 보험사별 요율 산출]</strong>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>③ 결과 차이:</strong> 금융감독원 실제 아반떼 28세 3년 무사고 종피보험자 사례(약 46.1% 절감)와 동일한 메커니즘이 작동합니다. 특히 차량가액이 더 높은 모델 Y RWD에서는 절대 절감 폭이 더욱 커지므로 출고 전 부모님 보험사의 종피보험자 등록 여부와 직전 3년 무사고 이력을 반드시 먼저 조회해야 합니다.</p>
+          </div>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 2. 대물배상 한도 — 2억 원 vs 10억 원 설정 시 비용 구조 및 배상 한도 비교</h3>
+            <p><strong>① 전제 조건:</strong> 만 35세 운전자(가입경력 3년 이상) / 2027년형 테슬라 모델 Y Premium Long Range AWD(출고가 6,699만 원) / 부부 한정·자차 포함 조건에서 대물배상 한도만 2억 원과 10억 원으로 변경.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">비교 항목</th>
+                    <th scope="col">대물배상 2억 원 설정</th>
+                    <th scope="col">대물배상 10억 원 설정</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>법정 의무한도 (자배법 시행령)</td>
+                    <td>사고 1건당 2,000만 원 의무 포함</td>
+                    <td>사고 1건당 2,000만 원 의무 포함</td>
+                  </tr>
+                  <tr>
+                    <td>연간 추가 보험료 구조 (업계 안내)</td>
+                    <td>기준 보험료</td>
+                    <td>통상 <strong>연간 수천 원~2만 원 내외 소폭 추가</strong> (개인 요율별 상이)</td>
+                  </tr>
+                  <tr>
+                    <td>고가 수입차·전기차 전손/다중추돌 시</td>
+                    <td>수리비+렌트비(대차료)+시세하락손해 합산 2억 원 초과 시 초과분 <strong>전액 자비 배상</strong></td>
+                    <td>1사고당 <strong>최대 10억 원</strong>까지 보상(8억 원 추가 방어선 확보)</td>
+                  </tr>
+                  <tr>
+                    <td>실무 위험도 평가</td>
+                    <td>고가 수입차 1대 또는 수입차+국산차 다중 추돌, 도로 시설물 파손 시 한도 부족 위험</td>
+                    <td>미미한 보험료 증분으로 대형 물적사고 파산 리스크 차단</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>③ 결과 차이:</strong> 대물배상은 한도를 2억 원에서 10억 원으로 5배 높여도 보험료가 비례해 오르지 않고 연간 수천 원~2만 원 수준만 증가합니다. 특히 고가 차량과 고전압 배터리 탑재 전기차가 도로에 급증한 환경에서는 10억 원 설정이 비용 대비 위험 방어 효율이 압도적으로 높습니다.</p>
+          </div>
+
+          <div class="sim-card">
+            <h3>시뮬레이션 3. 특약 조합 할인(마일리지·UBI·첨단장치) 및 자기부담금·물적할증(200만 원) 손익 비교</h3>
+            <p><strong>① 전제 조건:</strong> 만 38세 운전자(가입경력 3년 이상, 다이렉트 가입) / 테슬라 모델 Y Premium RWD / 1인 한정 / 자기부담금 20%(최저 20만 원~최고 50만 원) · 물적사고 할증기준금액 200만 원 설정 기준.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">구분 (할인 특약 조합 전/후)</th>
+                    <th scope="col">변경 전 (특약 미활용 기본)</th>
+                    <th scope="col">변경 후 (3종 특약 모두 충족·적용)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>마일리지 특약 (연 5,000km 이하 가정)</td>
+                    <td>0% (주행거리 미정산)</td>
+                    <td>약 <strong>23% ~ 28%</strong> 수준 후정산 환급 (연 1,000km 이하는 최대 45.9%대)</td>
+                  </tr>
+                  <tr>
+                    <td>안전운전 점수 특약 (TMAP·네이버 75점+)</td>
+                    <td>0% (미연동)</td>
+                    <td>보험사별 통상 <strong>약 5% ~ 20%대</strong> 구간 할인 (최대 27~29.5%)</td>
+                  </tr>
+                  <tr>
+                    <td>첨단안전장치 특약 (기본 오토파일럿)</td>
+                    <td>0% (미등록)</td>
+                    <td>보험사별 통상 <strong>약 3% ~ 13%대</strong> (최대 24.1% 범위 내 차등)</td>
+                  </tr>
+                  <tr>
+                    <td>예상 체감 지수 변화 (변경 전=100.0)</td>
+                    <td><strong>100.0</strong></td>
+                    <td><strong>약 50~68 수준</strong> (중복·비례 적용 산식 및 보험사별 중복 제한 여부에 따라 상이)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>② 자차 사고 수리비별 자기부담금·할증 분기점 비교:</strong> 동일 계약자가 단독 접촉사고를 냈을 때 수리비 구간별 손익은 다음과 같이 갈립니다.</p>
+            <ul>
+              <li><strong>수리비 80만 원 발생 시:</strong> 20%(16만 원)보다 최저 한도 <strong>20만 원</strong>이 크므로 자비 20만 원 부담, 보험사 60만 원 지급. 물적할증 200만 원 이하(0.5점)라 등급은 유지되지만 <strong>3년 무사고 할인 상실·할인 유예</strong>가 발생하므로 향후 3년 갱신 증분이 60만 원과 비슷하거나 크다면 자비 수리가 유리합니다.</li>
+              <li><strong>수리비 250만 원 초과(예: 모델 Y 평균 수리비 301만 원) 발생 시:</strong> 20%(60.2만 원)보다 최고 한도 <strong>50만 원</strong>이 작으므로 자비 50만 원만 내고 보험사가 251만 원을 지급합니다. 지급액이 200만 원을 초과하므로 <strong>1.0점 할증(1등급 하락, 약 7.1% 인상)</strong>이 적용되지만, 보상 실익(251만 원)이 훨씬 커 보험처리가 합리적입니다.</li>
+            </ul>
+            <p><strong>③ 결과 차이:</strong> 마일리지·UBI·첨단안전장치 3종을 빠짐없이 연동하면 모델 Y의 높은 자차 기본요율 부담을 약 30~50% 가까이 상쇄할 수 있으며, 사고 발생 시에는 수리비 250만 원(지급액 200만 원)과 최저 자기부담금 20만 원 구간을 기준으로 자비 수리 vs 보험처리를 분리 판단해야 불필요한 3년 누적 할증을 피할 수 있습니다.</p>
+          </div>
+        </section>
+
+        <section id="faq">
+          <h2>6. 테슬라 모델 Y 보험료 자주 묻는 질문 (FAQ)</h2>
+          <p class="lead-answer">테슬라 모델 Y 출고 및 자동차보험 갱신 과정에서 운전자가 가장 자주 묻는 핵심 질문 7가지에 대한 기준별 답변입니다.</p>
+
+          <div class="faq-item">
+            <h3>테슬라 모델Y는 내연기관차나 국산 전기차보다 보험료가 왜 더 비싼가요?</h3>
+            <p>테슬라 모델Y는 보험개발원 차량모델등급이 8등급(2026년 4분기 조회 기준)으로, 16등급 수준인 국산 동급 전기차보다 자기차량손해 참조요율이 높기 때문입니다. 테슬라 전기차의 건당 평균 수리비(약 301만 원)와 앞범퍼 등 주요 부품 단가가 국산 전기차 대비 높게 형성되어 차종 손해율이 반영됩니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>전기차 보조금을 받아 실구매가가 낮아지면 모델Y 자차 보험료도 내려가나요?</h3>
+            <p>내려가지 않습니다. 자기차량손해 담보의 보상 한도이자 보험료 산정 기준이 되는 차량가액은 국고·지자체 보조금 차감 전 출고가 및 보험개발원 차량기준가액을 따르는 것이 원칙입니다. 따라서 보조금을 제외한 실구매가가 4천만 원대이더라도 출고가 기준으로 자차 보험료가 책정됩니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>첫차로 모델Y를 살 때 부모님 차 운전경력을 인정받으려면 어떻게 해야 하나요?</h3>
+            <p>부모님 명의 자동차보험의 운전자 범위와 연령한정에 본인이 포함되어 있으면서, 해당 보험에 '가입경력인정자(종피보험자)'로 등록되어 있어야 최대 3년까지 가입경력을 인정받습니다. 등록된 기간 동안 보험 전체 피보험자가 무사고였다면 무사고 경력까지 함께 인정받아 첫 보험료를 크게 낮출 수 있습니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>부모님과 99대 1 공동명의로 모델Y를 출고하면 무조건 보험료가 싸지나요?</h3>
+            <p>등록원부상 지분 비율(99대 1) 자체가 아니라 보험증권상 '기명피보험자'를 누구로 지정하느냐에 따라 보험료가 달라집니다. 경력이 긴 부모님을 기명피보험자로 두고 자녀를 종피보험자로 등록하면 초기 보험료를 낮출 수 있으나, 사고 시 부모님 할인·할증등급이 함께 하락하며 가입경력인정자 등록을 누락하면 향후 단독명의 가입 시 경력을 인정받지 못합니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>테슬라 순정 센트리 모드와 대시캠만으로 블랙박스 할인 특약을 받을 수 있나요?</h3>
+            <p>보험사마다 인정 기준이 다릅니다. 일부 손해보험사는 테슬라 순정 대시캠(빌트인 카메라 기록 장치)을 블랙박스 특약 대상으로 인정하지만, 다수 보험사는 별도 장착된 사제 블랙박스 본체와 전·후방 촬영 사진을 요구하므로 가입 전 해당 보험사 약관상 순정 장치 인정 여부를 확인해야 합니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>모델Y 접촉사고 수리비가 80만 원 나왔을 때 자차 보험처리와 자비 수리 중 무엇이 유리한가요?</h3>
+            <p>자기부담금 20%(최저 20만 원~최고 50만 원)와 물적사고 할증기준금액 200만 원 조건이라면, 수리비 80만 원 중 20만 원(최저 한도)은 본인이 내고 보험사는 60만 원을 지급합니다. 단건 200만 원 이하라 등급 하락은 면하더라도 직전 3년 무사고 할인(통상 10~16%대) 상실과 3년간 등급 상승 유예가 발생하므로, 향후 3년 누적 보험료 인상분이 60만 원을 넘는지 비교해 결정해야 합니다.</p>
+          </div>
+
+          <div class="faq-item">
+            <h3>가족이나 지인이 내 모델Y를 당일 급하게 운전해야 할 때 운전자 범위 변경은 바로 적용되나요?</h3>
+            <p>일반적인 운전자 범위 확대나 단기운전자확대특약은 신청 및 결제 완료일 다음 날 00시(당일 24시)부터 효력이 시작되므로 당일 운전에는 보상 공백이 생깁니다. 당일 즉시 운전이 필요하다면 보험사의 실시간 임시운전자특약 지원 여부를 확인하거나, 운전할 본인이 직접 원데이자동차보험에 가입해야 즉시 보장이 개시됩니다.</p>
+          </div>
+        </section>
+
+        <section id="official-sources">
+          <h2>7. 공식 법령 및 공적 확인 출처</h2>
+          <p class="lead-answer">본 문서의 요율 구조, 경력 인정 기준, 대차료 및 표준약관 해석은 아래 대한민국 공적 기관의 발표 자료와 현행 법령을 근거로 작성했습니다.</p>
+          <ul>
+            <li>국토교통부 · 「자동차손해배상 보장법」 제5조 및 같은 법 시행령 제3조 (의무보험 가입 의무 및 대인배상Ⅰ·대물배상 최저 한도 기준)</li>
+            <li>금융위원회 · 금융감독원 「자동차보험 표준약관」 및 「보험업감독업무시행세칙」 (자기차량손해 자기부담금, 물적사고 할증기준금액, 대차료 지급기준, 2026년 9월 시행 경상환자 치료비 보상 절차 개편, 경력단절자·종피보험자 운전경력 인정 제도)</li>
+            <li>보험개발원 · 「자동차보험 참조순보험요율서」 및 「차량모델별 요율차등화 제도(차량모델등급 · 차량기준가액 조회)」</li>
+            <li>손해보험협회 · 자동차보험 공시실 및 다이렉트 비교공시 기준 (각 손해보험사 마일리지·안전운전·첨단안전장치·자녀할인 특약 공시 요율)</li>
+            <li>대법원 판례 (2026년 8월 선고 2024다205361 · 2024다208865, 대물배상 대차료 손해액 산정과 표준약관 지급기준의 관계)</li>
+          </ul>
+        </section>
+      </article>
     </main>
-  </body>
+
+    <footer class="page-footer">
+      <p><strong>안내 및 면책 고지:</strong> 본 웹페이지는 자동차보험 표준약관·법령 및 공개 통계에 근거한 정보 제공을 목적으로 작성되었으며, 특정 보험회사의 보험 상품 판매·중개나 확정 보험료 견적을 대신하지 않습니다.</p>
+      <p>실제 납입 보험료, 차량모델등급 분기 변동, 특약별 중복 할인 가능 여부 및 세부 인수 기준은 가입 시점의 개인별 사고이력과 손해보험사별 상품설명서·약관에 따라 달라지므로 계약 체결 전 반드시 공식 조회 및 약관 확인을 진행하시기 바랍니다.</p>
+      <p>최종 확인·갱신 기준일: <time datetime="2026-12-21" data-auto-date="latest">2026년 12월 21일</time></p>
+    </footer>
+  </div>
+</body>
 </html>
